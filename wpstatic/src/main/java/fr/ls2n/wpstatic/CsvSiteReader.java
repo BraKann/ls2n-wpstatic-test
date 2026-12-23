@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CsvSiteReader {
 
-    // Implementation to read sites from a CSV file
+    // Lecture du CSV et création d'une liste de sites
     public List<Site> readSites(String csvPath) throws IOException {
 
         return Files.readAllLines(Path.of(csvPath))

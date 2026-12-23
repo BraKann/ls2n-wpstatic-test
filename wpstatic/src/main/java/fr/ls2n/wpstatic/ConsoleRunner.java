@@ -14,12 +14,14 @@ public class ConsoleRunner implements CommandLineRunner {
         this.csvSiteReader = csvSiteReader;
     }
 
+    // Méthode run qui est exécutée au démarrage de l'application
     @Override
     public void run(String... args) throws Exception {
         String csvPath = args.length > 0 ? args[0] : "sites.csv";
 
         var sites = csvSiteReader.readSites(csvPath);
 
+        // Pour chaque site, on appelle la méthode exportSite et on affiche le résultat de l'exportation
         for (var site : sites) {
             var result = exportService.exportSite(site);
             System.out.printf("Exported site: %s, Success: %b, Duration: %s%n",

@@ -1,20 +1,20 @@
 package fr.ls2n.wpstatic;
 
 import org.springframework.stereotype.Service;
-import java.io.IOException; 
-import java.time.Duration;  
+import java.io.IOException;
+import java.time.Duration;
 
 @Service
 public class ExportService {
     
+    // Exportation d'un site en utilisant le script bash export.sh et envoie des informations sur le succès et la durée de l'exportation
     public ResultatExport exportSite(Site site) {
         long startTime = System.currentTimeMillis();
         boolean success = false;
 
-        // Simulate export logic
         try {
             Process process = new ProcessBuilder("bash", "export.sh", site.url(), site.dossier())
-            .inheritIO()   // affiche la sortie de wget dans la console
+            .inheritIO()   // Affiche la sortie de wget dans la console
             .start();
             success = process.waitFor() == 0;
         } catch (InterruptedException e) {
