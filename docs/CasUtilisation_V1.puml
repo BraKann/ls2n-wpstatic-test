@@ -1,0 +1,24 @@
+@startuml CasUtilisation_V1
+title wpstatic v1 - Cas d'utilisation
+left to right direction
+
+actor "Sysadmin" as admin
+actor "Site web\n(WordPress)" as site <<système>>
+
+rectangle "wpstatic v1 (console)" {
+  usecase "Configurer les sites\n(fichier CSV)" as config
+  usecase "Lancer l'export" as lancer
+  usecase "Lire la configuration" as lire
+  usecase "Exporter un site\nen statique" as exporter
+  usecase "Afficher le résultat\n(succès, durée)" as resultat
+  usecase "Conserver l'ancien export" as conserver
+}
+
+admin --> config
+admin --> lancer
+lancer ..> lire : <<include>>
+lancer ..> exporter : <<include>>
+lancer ..> resultat : <<include>>
+conserver ..> exporter : <<extend>>\n[échec]
+exporter --> site
+@enduml

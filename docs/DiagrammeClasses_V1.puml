@@ -1,0 +1,49 @@
+@startuml DiagrammeClasses_V1
+title wpstatic v1 - Diagramme de classes
+hide empty members
+skinparam classAttributeIconSize 0
+
+class WpstaticApplication {
+  + {static} main(args : String[]) : void
+}
+
+interface CommandLineRunner <<Spring>> {
+  + run(args : String...) : void
+}
+
+class ConsoleRunner <<Component>> {
+  + run(args : String...) : void
+}
+
+class CsvSiteReader <<Component>> {
+  + readSites(csvPath : String) : List<Site>
+}
+
+class ExportService <<Service>> {
+  + exportSite(site : Site) : ResultatExport
+}
+
+class Site <<record>> {
+  + url : String
+  + dossier : String
+}
+
+class ResultatExport <<record>> {
+  + succes : boolean
+  + duree : Duration
+}
+
+class "export.sh" as Script <<script>> {
+  wget
+}
+
+CommandLineRunner <|.. ConsoleRunner
+WpstaticApplication ..> ConsoleRunner : démarre (via Spring)
+ConsoleRunner --> "1" CsvSiteReader
+ConsoleRunner --> "1" ExportService
+CsvSiteReader ..> Site : <<create>>
+ExportService ..> Site : utilise
+ExportService ..> ResultatExport : <<create>>
+ResultatExport --> "1" Site : site
+ExportService ..> Script : exécute
+@enduml

@@ -114,6 +114,15 @@ wpstatic/
     │   └── resources/application.properties
     └── test/java/fr/ls2n/wpstatic/
 ```
+## Docs
+
+- Diagramme de classes : 
+
+![Diagramme de classes](out/docs/DiagrammeClasses_V1/DiagrammeClasses_V1.png)
+
+- Diagramme cas d'utilisation : 
+
+![Diagramme cas d'utilisation](out/docs/CasUtilisation_V1/CasUtilisation_V1.png)
 
 ## Limites de la v1
 
