@@ -40,6 +40,12 @@ cd ls2n-wpstatic-test/wpstatic
 
 Toutes les commandes se lancent depuis le dossier `wpstatic`.
 
+Lancer les tests : 
+
+```bash
+./mvnw test
+```
+
 Exporter les sites de `sites.csv` :
 
 ```bash
